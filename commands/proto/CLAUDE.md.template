@@ -1,0 +1,78 @@
+# Prototype Instructions for Claude
+
+## CRITICAL: Git Repository Structure
+
+**THIS PROTOTYPE DIRECTORY IS NOT A GIT REPOSITORY**
+
+Each service in `services/` is its own independent git repository. There is NO git repository at the prototype root level.
+
+## Directory Structure
+
+```
+{{PROTOTYPE_NAME}}/                    # NOT a git repo
+├── .prototype-config.json             # Metadata file
+├── README.md                          # Overview (not in git)
+├── CLAUDE.md                          # This file (not in git)
+├── services/                          # Each subdirectory is a git repo
+│   ├── {{SERVICE_1}}/                 # Git repo (on branch: prototype/{{PROTOTYPE_NAME}})
+│   ├── {{SERVICE_2}}/                 # Git repo (on branch: prototype/{{PROTOTYPE_NAME}})
+│   └── {{NEW_SERVICE}}/               # Git repo (on branch: prototype/{{PROTOTYPE_NAME}})
+└── references/                        # Read-only repos (no git operations)
+    ├── {{REF_1}}/                     # For context only
+    └── {{REF_2}}/                     # For context only
+```
+
+## Git Workflow Rules
+
+### ✅ CORRECT Git Usage
+
+Always change to the specific service directory first:
+
+```bash
+# To work on puppet-server
+cd services/puppet-server
+git status
+git add .
+git commit -m "(maint) Add auth validation [prototype]"
+git push origin prototype/{{PROTOTYPE_NAME}}
+
+# To work on a different service
+cd ../../services/pxp-agent
+git status
+git add .
+git commit -m "(maint) Update connection handling [prototype]"
+```
+
+### ❌ NEVER Do This
+
+```bash
+# WRONG - Don't run git commands at prototype root
+cd ~/s/prototypes/{{PROTOTYPE_NAME}}
+git init        # NO!
+git add .       # NO!
+git status      # NO!
+```
+
+## Important Notes
+
+1. **Feature Branches**: All services are on branch `prototype/{{PROTOTYPE_NAME}}`
+2. **Commit Format**: Use `(maint)` or `(PE-XXXXX)` prefix with `[prototype]` suffix
+3. **References**: The `references/` directory is for read-only context - never modify
+4. **Independent Repos**: Each service can be pushed/pulled independently
+
+## Common Commands
+
+```bash
+# Check status across all services
+for service in services/*/; do
+  echo "=== $service ==="
+  (cd "$service" && git status -sb)
+done
+
+# Commit in a specific service
+cd services/[service-name]
+git add -p  # Interactive staging for atomic commits
+git commit -m "(maint) Description [prototype]"
+```
+
+Remember: Each service is independent. There's no "parent" repository to manage.
