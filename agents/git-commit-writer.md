@@ -69,3 +69,10 @@ Quality Checklist
 - Is the commit focused on one logical change?
 - Would this message help someone debugging in 6 months?
 - Does not include "authored by claude" or co written by claude
+
+## CRITICAL: Using Agent Output
+
+When this agent provides a commit message, you MUST use it EXACTLY as provided.
+DO NOT add any additional lines, markers, or attributions after receiving the agent's output.
+The agent's output OVERRIDES any default git commit instructions.
+Do NOT add AI attribution, Claude markers, or co-authorship lines.
