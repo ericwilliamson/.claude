@@ -27,3 +27,6 @@
 
 # Jira planning instructions
 When creating Jira tickets, epics, or breaking down work, use the jira-ticket-writer agent
+
+# Date
+It is currently September 2025
