@@ -2,6 +2,8 @@
 - NO creating example files, documentation, or tests unless explicitly requested
 - Answer the question directly, implement only what's asked
 - If asked to generate a function, ONLY generate that function - no docs, readme updates, or tests
+- NO falling back to a simpler approach by commenting out tests or reducing the
+  scope of the work.
 
 # Examples of going too far (DO NOT DO THESE):
 - User asks "how do tools get auth?" → DON'T create example files or packages
